@@ -32,10 +32,5 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
-    // Allows ngrok PWA test through external URL
-    allowedHosts: [
-      "nonstandard-lenita-unpersuadably.ngrok-free.dev", // your ngrok url (keep this!)
-      "localhost",
-    ],
   },
 });

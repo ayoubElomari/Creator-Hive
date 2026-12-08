@@ -1,171 +1,32 @@
+<img src="public/icons/icon-192x192.png" alt="Creator Hive icon" width="96">
+
 # Creator Hive
 
-A video management dashboard designed for content creators who produce multiple videos daily. Streamline your workflow by reviewing, preparing metadata, and tracking your daily output in one place.
+The web app of Creator Hive, a 2025 project of mine around [Rendr](https://github.com/ayoubElomari/rendr-beta-v1.3.1): an engine made videos, and a creator opened this app on their phone to pick up the day's batch and post it. I wrote it mostly by hand, with some help from AI. It never had users, and I stopped to work on Rendr.
 
-## What It Does
+## What it does
 
-Creator Hive solves a common pain point: creators upload videos to multiple platforms each day, but managing titles, tags, downloads, and tracking what's been posted requires jumping between tools and spreadsheets.
+- Signs a creator in with email or Google
+- Shows the day's videos as a full-screen vertical feed
+- Copies a video's title or tags with one tap, downloads the file and ticks it off
+- Colours the interface after the creator's tier
+- Installs on a phone as a web app
 
-This app puts all your daily videos in a single, scrollable feed. Review each one, copy the pre-generated title and tags to clipboard, download for backup, and check it off when posted. The interface is inspired by mobile social apps, making the workflow feel fast and familiar.
+The dashboard page is a placeholder.
 
-**Who it's for:** Content creators managing daily video workflows across social platforms (TikTok, YouTube Shorts, Instagram Reels, etc.)
+## Stack
 
-## Key Features
+React 19 with the React Compiler, React Router 7, Vite 7 and Sass. `functions/api` forwards requests to the backend on Cloudflare Pages.
 
-- **Full-screen video player** - Scroll through your daily videos with automatic play/pause as you navigate
-- **One-click metadata copy** - Click a title or tag list to copy it directly to clipboard
-- **Download manager** - Download any video with a single click, no external tools needed
-- **Progress tracking** - Mark videos as downloaded and posted before moving to the next one
-- **Creator tier system** - Visual tier indicators (Bronze, Silver, Gold, Platinum, Obsidian) with color-coded branding
-- **Authentication** - Email/password and Google OAuth login handled by the backend API, with cookie-based sessions
-- **Daily dashboard** - Summary view of your videos for today and account tier
-- **Congratulations screen** - Encouraging message when all daily videos are posted
-- **Responsive design** - Works on desktop and mobile devices
+## Running it
 
-## Tech Stack
-
-- **React 19.1** - UI framework
-- **React Router 7** - Client-side routing
-- **Vite 7** - Build tool and dev server
-- **Firebase 12** - Listed as a dependency, not currently used in the source
-- **Sass** - Stylesheet preprocessing
-- **Babel React Compiler** - Performance optimizations
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm 9+
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd creator-hive-frontend-main
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Configure the backend API:
-   The app expects a backend API server running locally (dev) or deployed to Render (production). Update environment settings in `vite.config.js` if your backend URL differs from the defaults.
-
-### Running Locally
-
-Start the development server:
-```bash
+```
+npm install
 npm run dev
 ```
 
-The app will open at `http://localhost:5173` (or the next available port). The dev server proxies API requests to `http://localhost:5000`.
+The engine and the backend are not public and the backend is no longer hosted, so on its own the app stops at the login page.
 
-For testing with external access (e.g., ngrok), run:
-```bash
-npm run host
-```
+## Status
 
-### Building for Production
-
-Create an optimized production build:
-```bash
-npm run build
-```
-
-Preview the production build locally:
-```bash
-npm run preview
-```
-
-The production build targets `https://creator-hive-backend.onrender.com` for API requests.
-
-### Linting
-
-Check code quality:
-```bash
-npm run lint
-```
-
-## Project Structure
-
-```
-src/
-├── pages/
-│   ├── Home/
-│   │   ├── Home.jsx                  # Main entry point after login
-│   │   ├── VideoScroll.jsx           # Vertical scrollable video feed
-│   │   └── CongratsScreen.jsx        # "All videos posted" screen
-│   ├── Dashboard/
-│   │   ├── Dashboard.jsx             # Daily video summary (under development)
-│   │   └── Dashboard.module.scss
-│   └── Auth/
-│       ├── Login.jsx                 # Email and Google OAuth forms
-│       └── Auth.module.scss
-├── components/
-│   ├── VideoPlayer.jsx               # Video playback with buffering indicator
-│   ├── VideoControls.jsx             # Title, tags, and action buttons
-│   └── VideoButton.jsx               # Reusable toggle/action button component
-├── hooks/
-│   └── useAuth.jsx                   # Firebase auth state management
-├── contexts/
-│   └── AppContext.jsx                # Global creator and videos state
-├── api/
-│   ├── auth.js                       # Firebase and email/password login
-│   └── drive.js                      # Fetch videos and files from backend
-├── assets/
-│   └── icons/                        # SVG icons for buttons and UI
-├── App.jsx                           # Route definitions and protected routes
-└── main.jsx                          # React entry point
-```
-
-## API Integration
-
-The app communicates with a backend server for:
-
-- `GET /api/me` - Fetch current user profile
-- `POST /api/login/email` - Email/password authentication
-- `POST /api/login` - Google OAuth redirect
-- `POST /api/logout` - User logout
-- `GET /api/videos?date=YYYY-MM-DD` - Fetch videos for a specific date
-
-The backend URL is configured in `vite.config.js`:
-- Development: Proxied to `http://localhost:5000`
-- Production: Points to `https://creator-hive-backend.onrender.com`
-
-## Creator Tier System
-
-Creators have tier-based features and visual theming. Available tiers:
-
-| Tier     | Color    |
-|----------|----------|
-| Bronze   | #CD7F32  |
-| Silver   | #C0C0C0  |
-| Gold     | #FFD700  |
-| Platinum | #00FFA1  |
-| Obsidian | #3F00D1  |
-
-Tier colors automatically theme the UI in both the video feed and dashboard.
-
-## Browser Support
-
-The app uses modern JavaScript features and CSS. Tested on:
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-
-## Development Notes
-
-- The app uses the React Compiler (Babel plugin) for automatic performance optimizations
-- The video player is muted by default for autoplay compatibility; users can toggle sound with the volume button
-- Scroll snap is used for smooth full-screen video navigation
-- The app uses cookies for session management with `credentials: "include"` in all fetch requests
-
-## License
-
-Private project. For licensing inquiries, contact the repository owner.
-
-## Support
-
-For issues or feature requests, open an issue in the repository or contact the development team.
+Old and unfinished. Published to be read.
